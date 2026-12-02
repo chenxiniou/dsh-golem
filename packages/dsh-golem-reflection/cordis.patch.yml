@@ -1,4 +1,0 @@
-# 戈莱姆反思策略（dsh-golem-reflection）bundle patch：插入一个插件实例。
-- insert:
-    - id: GolemReflection
-      name: 'dsh-golem-reflection'
