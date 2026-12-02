@@ -1,0 +1,7 @@
+# 戈莱姆认知（dsh-golem-cognition）bundle patch：插入一个插件实例。
+# - id: GolemCognition → 宿主 entry id（不导出 Config，因此不会多出设置标签）
+# - name: dsh-golem-cognition → 加载包入口 index.js
+# 浏览器半边的面板会注册进 Golems 页的 golem.module 插槽（同 role=cognition、更低 priority，替换内置认知区域）。
+- insert:
+    - id: GolemCognition
+      name: 'dsh-golem-cognition'

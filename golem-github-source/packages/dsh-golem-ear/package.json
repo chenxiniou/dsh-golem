@@ -1,0 +1,64 @@
+{
+  "name": "dsh-golem-ear",
+  "version": "0.1.1",
+  "description": "戈莱姆的耳朵（器官插件）：麦克风采集 + VAD + 可换识别引擎，把听到的话发成 golem/percept 事件；面板挂在 Golems 页的 golem.module 听觉插槽里。",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "sidecar.js",
+    "voiceprint_server.py",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./sidecar": "./sidecar.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "golem": {
+      "slot": "hearing",
+      "interfaceVersion": "golem.hearing/1",
+      "capabilities": [
+        "asr",
+        "voiceprint",
+        "ambient",
+        "wakeWord"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.3.0",
+    "react": "^18.2.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "golem",
+    "hearing",
+    "asr"
+  ],
+  "author": "Golems contributors"
+}
