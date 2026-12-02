@@ -1,21 +1,25 @@
 # Golems
 
-> 涓€涓韩浣擄紝鍏釜鍙浛鎹㈠櫒瀹橈細瑙嗚銆佸惉瑙夈€佽鐭ャ€佽瑷€銆佽鍔ㄣ€佸弽鎬濄€?
-Golems 鏄?DeepSeek Harness 鐨勭被浜洪棴鐜櫤鑳戒綋鎻掍欢濂椾欢銆傛牳蹇冨彧璐熻矗浜嬩欢鎬荤嚎銆佸洖鍚堥┍鍔ㄣ€佸櫒瀹樻敞鍐岃〃鍜岃缃〉锛涜兘鍔涚敱鍏釜鍙浛鎹㈠櫒瀹樻彁渚涖€?
-## 鍖?
-| 鍖?| 浣滅敤 |
+> 一个身体，六个可替换器官：视觉、听觉、认知、语言、行动、反思。
+
+Golems 是 DeepSeek Harness 的类人闭环智能体插件套件。核心只负责事件总线、回合驱动、器官注册表和设置页；能力由六个可替换器官提供。
+
+## 包
+
+| 包 | 作用 |
 |---|---|
-| [`dsh-golem`](packages/dsh-golem) | 鏍稿績锛氳韩浣撴瀯鎴愩€佷簨浠舵€荤嚎銆佸櫒瀹樺崗鍟嗐€佽缃〉 |
-| [`dsh-golem-vision`](packages/dsh-golem-vision) | 瑙嗚锛氬墠鍙扮獥鍙?+ 鎸夐渶鎴浘 |
-| [`dsh-golem-ear`](packages/dsh-golem-ear) | 鍚锛氶害鍏嬮銆乂AD銆佹湰鍦?妗屽疇璇嗗埆銆佸０绾?|
-| [`dsh-golem-cognition`](packages/dsh-golem-cognition) | 璁ょ煡锛氳蹇嗐€佺粡楠屻€佹儏缁€佺儹璇嶃€佽鍔ㄨ鍒?|
-| [`dsh-golem-language`](packages/dsh-golem-language) | 璇█锛氭妸鍥炲鍚堟垚璇煶骞舵帓闃熸挱鏀?|
-| [`dsh-golem-action`](packages/dsh-golem-action) | 琛屽姩锛氱綉椤?搴旂敤/娑堟伅/闊充箰/鎴浘 |
-| [`dsh-golem-reflection`](packages/dsh-golem-reflection) | 鍙嶆€濓細瑙傚療缁撴灉锛屽啓缁忛獙銆佽皟鏁寸姸鎬?|
+| [`dsh-golem`](packages/dsh-golem) | 核心：身体构成、事件总线、器官协商、设置页 |
+| [`dsh-golem-vision`](packages/dsh-golem-vision) | 视觉：前台窗口 + 按需截图 |
+| [`dsh-golem-ear`](packages/dsh-golem-ear) | 听觉：麦克风、VAD、本地/桌宠识别、声纹 |
+| [`dsh-golem-cognition`](packages/dsh-golem-cognition) | 认知：记忆、经验、情绪、热词、行动规划 |
+| [`dsh-golem-language`](packages/dsh-golem-language) | 语言：把回复合成语音并排队播放 |
+| [`dsh-golem-action`](packages/dsh-golem-action) | 行动：网页/应用/消息/音乐/截图 |
+| [`dsh-golem-reflection`](packages/dsh-golem-reflection) | 反思：观察结果，写经验、调整状态 |
 
-## 瀹夎
+## 安装
 
-鍏堝畨瑁呮牳蹇冿紝鍐嶅畨瑁呴渶瑕佺殑鍣ㄥ畼锛?
+先安装核心，再安装需要的器官：
+
 ```powershell
 dsh plugin --profile desktop add dsh-golem@0.3.3
 dsh plugin --profile desktop add dsh-golem-vision@0.1.1
@@ -26,32 +30,45 @@ dsh plugin --profile desktop add dsh-golem-action@0.1.1
 dsh plugin --profile desktop add dsh-golem-reflection@0.1.1
 ```
 
-涔熷彲浠ヤ粠鏈湴鐩綍瀹夎锛?
+也可以从本地目录安装：
+
 ```powershell
 dsh plugin --profile desktop add .\packages\dsh-golem
 dsh plugin --profile desktop add .\packages\dsh-golem-cognition
 ```
 
-瀹夎鍚庨噸鍚?DSH锛屽湪璁剧疆閲屾墦寮€ **Golems**銆?
-## 蹇€熶娇鐢?
-1. 纭鍏釜鍣ㄥ畼閮藉湪绾裤€?2. 鎵撳紑鍚锛屽厑璁搁害鍏嬮銆?3. 瀵逛竷涓冭涓€鍙ョ煭璇濓紝渚嬪鈥滃湪鍚椻€濄€?4. 闇€瑕佽鍔ㄦ椂璇粹€滄墦寮€ B 绔欌€濃€滄斁棣栨瓕锛屽懆鏉颁鸡鐨勬櫞澶┾€濄€?
-## 鏂囨。
+安装后重启 DSH，在设置里打开 **Golems**。
 
-- [搴旂敤涓庡櫒瀹樺紑鍙戞墜鍐宂(APPLICATION.md)
-- [鍣ㄥ畼濂戠害](packages/dsh-golem/ORGANS.md)
-- [鍙戝竷璇存槑](PUBLISHING.md)
+## 快速使用
 
-## 璁捐鍘熷垯
+1. 确认六个器官都在线。
+2. 打开听觉，允许麦克风。
+3. 对七七说一句短话，例如“在吗”。
+4. 需要行动时说“打开 B 站”“放首歌，周杰伦的晴天”。
 
-- **鑴戝嵆浜?*锛氳蹇嗐€佺粡楠屻€佺儹璇嶅睘浜庤鐭ワ紱鎹㈣剳 = 鎹汉銆?- **鍣ㄥ畼鍙墽琛?+ 鍙嶉**锛氳涓嶈閲嶈瘯銆佹€庝箞鐞嗚В锛岀敱璁ょ煡鍐冲畾銆?- **澶辫触蹇呴』璇村嚭鏉?*锛氫笉璋庢姤鎴愬姛銆?- **鍘熷杈撳叆淇濈暀**锛氳€虫湹鐨勫師濮嬭浆鍐欍€佽鍔ㄧ殑鍘熷鍙傛暟閮藉彲杩芥函銆?
-## 寮€鍙?
+## 文档
+
+- [应用与器官开发手册](APPLICATION.md)
+- [器官契约](packages/dsh-golem/ORGANS.md)
+- [发布说明](PUBLISHING.md)
+
+## 设计原则
+
+- **脑即人**：记忆、经验、热词属于认知；换脑 = 换人。
+- **器官只执行 + 反馈**：要不要重试、怎么理解，由认知决定。
+- **失败必须说出来**：不谎报成功。
+- **原始输入保留**：耳朵的原始转写、行动的原始参数都可追溯。
+
+## 开发
+
 ```powershell
 git clone https://github.com/chenxiniou/dsh-golem.git
 cd dsh-golem
 ```
 
-姣忎釜鍖呴兘鍦?`packages/` 涓嬶紝鐙珛 `package.json` 鍜?`cordis.patch.yml`銆? 
-鏂板鍣ㄥ畼璇峰弬鑰?[APPLICATION.md](APPLICATION.md) 绗?5 鑺傘€?
+每个包都在 `packages/` 下，独立 `package.json` 和 `cordis.patch.yml`。  
+新增器官请参考 [APPLICATION.md](APPLICATION.md) 第 5 节。
+
 ## License
 
 MIT
