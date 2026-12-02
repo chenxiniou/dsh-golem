@@ -1,0 +1,77 @@
+{
+  "name": "dsh-golem",
+  "version": "0.3.3",
+  "description": "戈莱姆（Golem）：类人闭环智能体框架/主体。六个可替换模块（视觉/听觉/认知/语言/行动/反馈）在体内统一管理；设置页只出现一个 Golems 标签，体内模块以可折叠区域纵向排列，并通过 golem.module 插槽接纳后续装入的外部模块。",
+  "type": "module",
+  "main": "manager.js",
+  "files": [
+    "manager.js",
+    "bus.js",
+    "loop.js",
+    "pets.js",
+    "organs.js",
+    "api.js",
+    "vision.js",
+    "hearing.js",
+    "cognition.js",
+    "language.js",
+    "action.js",
+    "reflection.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "ORGANS.md",
+    "APPLICATION.md"
+  ],
+  "exports": {
+    ".": "./manager.js",
+    "./client": "./client.js",
+    "./bus": "./bus.js",
+    "./loop": "./loop.js",
+    "./pets": "./pets.js",
+    "./organs": "./organs.js",
+    "./vision": "./vision.js",
+    "./hearing": "./hearing.js",
+    "./cognition": "./cognition.js",
+    "./language": "./language.js",
+    "./action": "./action.js",
+    "./reflection": "./reflection.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.3.0",
+    "react": "^18.2.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "golem",
+    "agent",
+    "organs"
+  ],
+  "author": "Golems contributors"
+}

@@ -1,0 +1,6 @@
+# 戈莱姆语言器官（dsh-golem-language）bundle patch：插入一个插件实例。
+# - id: GolemLanguage → 宿主 entry id（不导出 Config，不会多出设置标签）
+# - name: dsh-golem-language → 加载包入口 index.js（host：切句 + SSE；client：播放器 + 面板）
+- insert:
+    - id: GolemLanguage
+      name: 'dsh-golem-language'

@@ -1,0 +1,8 @@
+# 戈莱姆耳朵（dsh-golem-ear）bundle patch：插入一个插件实例。
+# - id: GolemEar → 本插件在宿主里的 entry id（不导出 Config，因此不会多出设置标签）
+# - name: dsh-golem-ear → 加载包入口 index.js（host 半边：识别引擎 + HTTP API + 发 golem/percept）
+# 浏览器半边（听觉面板）由 package.json 的 dsh.client 声明 + exports["./client"] 发现，
+# 面板会注册进 Golems 页声明的 golem.module 插槽（同 role=hearing、更低 priority，替换内置听觉区域）。
+- insert:
+    - id: GolemEar
+      name: 'dsh-golem-ear'
