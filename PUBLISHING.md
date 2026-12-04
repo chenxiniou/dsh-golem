@@ -3,13 +3,15 @@
 ## 版本
 
 ```
-dsh-golem              0.3.3
-dsh-golem-action       0.1.1
-dsh-golem-cognition    0.2.1
-dsh-golem-ear          0.1.1
-dsh-golem-language     0.1.1
-dsh-golem-reflection   0.1.1
-dsh-golem-vision       0.1.1
+dsh-golem              0.4.0
+dsh-golem-action       0.4.0
+dsh-golem-cognition    0.4.0
+dsh-golem-ear          0.4.0
+dsh-golem-eye          0.4.0
+dsh-golem-hand         0.4.0
+dsh-golem-language     0.4.0
+dsh-golem-reflection   0.4.0
+dsh-golem-vision       0.4.0
 ```
 
 ## 发布到 npm
@@ -27,19 +29,25 @@ npm whoami
 cd packages\dsh-golem
 npm publish --access public
 
-cd ..\dsh-golem-action
-npm publish --access public
-
-cd ..\dsh-golem-cognition
+cd ..\dsh-golem-eye
 npm publish --access public
 
 cd ..\dsh-golem-ear
 npm publish --access public
 
+cd ..\dsh-golem-cognition
+npm publish --access public
+
 cd ..\dsh-golem-language
 npm publish --access public
 
+cd ..\dsh-golem-hand
+npm publish --access public
+
 cd ..\dsh-golem-reflection
+npm publish --access public
+
+cd ..\dsh-golem-action
 npm publish --access public
 
 cd ..\dsh-golem-vision

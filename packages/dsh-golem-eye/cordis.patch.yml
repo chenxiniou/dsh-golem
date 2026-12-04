@@ -1,0 +1,4 @@
+# 戈莱姆视觉器官（测试用）bundle patch：插入一个插件实例。
+- insert:
+    - id: GolemEye
+      name: 'dsh-golem-eye'

@@ -1,0 +1,66 @@
+{
+  "name": "dsh-golem-language",
+  "version": "0.4.0",
+  "description": "戈莱姆的语言器官（嘴）：把 golem/say 按标点切句，逐句走桌宠 TTS 并在浏览器里排队播放；第一句合成完先播，后面的边播边合成；可随时停止。",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "edge.js",
+    "deepseek.js",
+    "vits.js",
+    "tts_server.py",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "golem": {
+      "slot": "language",
+      "interfaceVersion": "golem.language/1",
+      "capabilities": [
+        "tts",
+        "streaming"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.3.0",
+    "react": "^18.2.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "golem",
+    "language",
+    "tts"
+  ],
+  "author": "Golems contributors"
+}

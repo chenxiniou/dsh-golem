@@ -1,0 +1,73 @@
+{
+  "name": "dsh-golem-action",
+  "version": "0.4.0",
+  "description": "戈莱姆的行动器官（简单版）：打开网页/应用、记笔记、提醒、截图；执行后发 golem/observation。",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "client.js",
+    "cdp.js",
+    "control.ps1",
+    "apps.ps1",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "golem": {
+      "slot": "action",
+      "interfaceVersion": "golem.action/1",
+      "capabilities": [
+        "tools",
+        "openUrl",
+        "openApp",
+        "focusWindow",
+        "sendToApp",
+        "typeText",
+        "screenshot",
+        "notes",
+        "reminders",
+        "music"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.3.0",
+    "react": "^18.2.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "golem",
+    "action",
+    "music"
+  ],
+  "author": "Golems contributors"
+}

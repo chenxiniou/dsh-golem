@@ -1,0 +1,4 @@
+# 戈莱姆行动器官（测试用）bundle patch：插入一个插件实例。
+- insert:
+    - id: GolemHand
+      name: 'dsh-golem-hand'

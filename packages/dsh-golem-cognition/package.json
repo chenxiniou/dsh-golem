@@ -1,0 +1,70 @@
+{
+  "name": "dsh-golem-cognition",
+  "version": "0.4.0",
+  "description": "戈莱姆的认知策略：解析 → 快评估 → 路由（沉默/快答/澄清/深度）→ 输出；带分层记忆、经验检索、瞬时状态与深度规划。",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "store.js",
+    "muse.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "chat-adapters.js"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./store": "./store.js",
+    "./muse": "./muse.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./chat-adapters": "./chat-adapters.js"
+  },
+  "dsh": {
+    "golem": {
+      "slot": "cognition",
+      "interfaceVersion": "golem.cognition/1",
+      "capabilities": [
+        "memory",
+        "experience",
+        "state",
+        "muse",
+        "routes",
+        "streaming"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.3.0",
+    "react": "^18.2.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "golem",
+    "cognition",
+    "memory",
+    "hotwords"
+  ],
+  "author": "Golems contributors"
+}

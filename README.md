@@ -9,25 +9,27 @@ Golems 是 DeepSeek Harness 的类人闭环智能体插件套件。核心只负�
 | 包 | 作用 |
 |---|---|
 | [`dsh-golem`](packages/dsh-golem) | 核心：身体构成、事件总线、器官协商、设置页 |
-| [`dsh-golem-vision`](packages/dsh-golem-vision) | 视觉：前台窗口 + 按需截图 |
+| [`dsh-golem-eye`](packages/dsh-golem-eye) | 视觉：窗口观察、截图、验收 |
 | [`dsh-golem-ear`](packages/dsh-golem-ear) | 听觉：麦克风、VAD、本地/桌宠识别、声纹 |
-| [`dsh-golem-cognition`](packages/dsh-golem-cognition) | 认知：记忆、经验、情绪、热词、行动规划 |
+| [`dsh-golem-cognition`](packages/dsh-golem-cognition) | 认知：记忆、经验、情绪、热词、行动规划、豆包对话 |
 | [`dsh-golem-language`](packages/dsh-golem-language) | 语言：把回复合成语音并排队播放 |
-| [`dsh-golem-action`](packages/dsh-golem-action) | 行动：网页/应用/消息/音乐/截图 |
+| [`dsh-golem-hand`](packages/dsh-golem-hand) | 行动：原子工具、音乐、OS 桌面任务 |
 | [`dsh-golem-reflection`](packages/dsh-golem-reflection) | 反思：观察结果，写经验、调整状态 |
+| [`dsh-golem-vision`](packages/dsh-golem-vision) | 旧视觉（保留回退） |
+| [`dsh-golem-action`](packages/dsh-golem-action) | 旧行动（保留回退） |
 
 ## 安装
 
 先安装核心，再安装需要的器官：
 
 ```powershell
-dsh plugin --profile desktop add dsh-golem@0.3.3
-dsh plugin --profile desktop add dsh-golem-vision@0.1.1
-dsh plugin --profile desktop add dsh-golem-ear@0.1.1
-dsh plugin --profile desktop add dsh-golem-cognition@0.2.1
-dsh plugin --profile desktop add dsh-golem-language@0.1.1
-dsh plugin --profile desktop add dsh-golem-action@0.1.1
-dsh plugin --profile desktop add dsh-golem-reflection@0.1.1
+dsh plugin --profile desktop add dsh-golem@0.4.0
+dsh plugin --profile desktop add dsh-golem-eye@0.4.0
+dsh plugin --profile desktop add dsh-golem-ear@0.4.0
+dsh plugin --profile desktop add dsh-golem-cognition@0.4.0
+dsh plugin --profile desktop add dsh-golem-language@0.4.0
+dsh plugin --profile desktop add dsh-golem-hand@0.4.0
+dsh plugin --profile desktop add dsh-golem-reflection@0.4.0
 ```
 
 也可以从本地目录安装：

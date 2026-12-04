@@ -1,0 +1,8 @@
+# 戈莱姆（Golem）bundle patch：仅插入一个插件实例。
+# - id: Golems  →  设置命名空间键（client 半边通过 ctx.remote.settings 读写该命名空间）
+# - name: dsh-golem  →  加载包入口 manager.js（host 半边：合并后的 Config + 关闭原生设置页）
+# 浏览器半边（自定义设置 UI）由 package.json 的 dsh.client 声明 + exports["./client"] 发现，
+# 不再在此处单独列条目，因此左侧设置导航只出现一个 Golems 标签。
+- insert:
+    - id: Golems
+      name: 'dsh-golem'
